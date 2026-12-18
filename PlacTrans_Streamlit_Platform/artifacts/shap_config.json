@@ -1,0 +1,17 @@
+{
+  "rdkit": {
+    "explainer": "TreeExplainer",
+    "class_of_interest": 1,
+    "base_value_class1": 0.49614373356704666,
+    "preprocessing": "raw model-input RDKit descriptors; no scaler"
+  },
+  "maccs": {
+    "explainer": "KernelExplainer",
+    "class_of_interest": 1,
+    "base_value_class1": 0.5765995871915649,
+    "background_samples": 302,
+    "nsamples": 2188,
+    "l1_reg": 0.0,
+    "link": "identity"
+  }
+}
