@@ -52,7 +52,10 @@ def label_text(y):
 
 def result_card(name, label, score):
     st.markdown(f"**{name}**")
-    st.error(label_text(label)) if int(label)==1 else st.success(label_text(label))
+    if int(label) == 1:
+        st.error(label_text(label))
+    else:
+        st.success(label_text(label))
     st.metric("Model-estimated P(Class 1)", f"{score:.1%}")
     st.progress(float(np.clip(score,0,1)))
     st.caption("模型输出分数；除非另行完成概率校准验证，否则不应视为校准后的临床概率。")
@@ -109,12 +112,15 @@ elif page == "Single prediction":
         st.markdown("---")
         st.subheader(case["name"])
         a,b=st.columns([1,2])
-        with a: st.image(Draw.MolToImage(case["mol"],size=(360,260)),caption="RDKit molecular structure",use_container_width=True)
+        with a:
+            st.image(Draw.MolToImage(case["mol"],size=(360,260)),caption="RDKit molecular structure",use_container_width=True)
         with b:
             st.text_area("Canonical SMILES",case["canonical"],height=80,disabled=True)
             x,y=st.columns(2)
-            with x: result_card("RDKit_GA_BRF",case["yr"],case["pr"])
-            with y: result_card("MACCS_GA_EEC",case["ym"],case["pm"])
+            with x:
+                result_card("RDKit_GA_BRF",case["yr"],case["pr"])
+            with y:
+                result_card("MACCS_GA_EEC",case["ym"],case["pm"])
         st.markdown("---")
         st.subheader("Local SHAP explanation")
         choice=st.selectbox("Model",["RDKit_GA_BRF","MACCS_GA_EEC","Both"])
