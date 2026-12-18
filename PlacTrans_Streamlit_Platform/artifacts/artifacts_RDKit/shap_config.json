@@ -1,8 +1,0 @@
-{
-  "rdkit": {
-    "explainer": "TreeExplainer",
-    "class_of_interest": 1,
-    "base_value_class1": 0.49614373356704666,
-    "preprocessing": "raw model-input RDKit descriptors; no scaler"
-  }
-}
