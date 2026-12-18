@@ -1,0 +1,1 @@
+Run export_rdkit_artifacts.py and export_maccs_artifacts.py in their respective trained model notebooks. The fitted model binaries are not included in this template.
